@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT / "python") not in sys.path:
     sys.path.insert(0, str(ROOT / "python"))
 
-import zx_z3_cpsat_pipeline as pipe  # noqa: E402
+import zx_z3_cpsat_pipeline as pipe
 
 
 class TestQuantumCompilerVerifier(unittest.TestCase):

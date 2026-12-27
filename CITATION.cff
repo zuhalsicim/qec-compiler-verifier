@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use qec-compiler-verifier or its benchmark datasets, please cite it as below."
+title: "qec-compiler-verifier: Zero-Crate Rust Planar Surface-Code Decoder and PyZX/Z3/CP-SAT Quantum Compiler Verifier"
+version: 0.1.0
+date-released: "2026-12-27"
+license: Apache-2.0
+repository-code: "https://github.com/zuhalsicim/qec-compiler-verifier"
+authors:
+  - family-names: Karadavut
+    given-names: Zuhal
+keywords:
+  - quantum-error-correction
+  - surface-code
+  - union-find
+  - rust
+  - pyzx
+  - z3
+  - ortools
+  - formal-verification

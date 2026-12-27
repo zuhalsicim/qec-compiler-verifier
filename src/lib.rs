@@ -12,7 +12,11 @@ pub struct XorShift64 {
 impl XorShift64 {
     pub fn new(seed: u64) -> Self {
         Self {
-            state: if seed == 0 { 0x9E37_79B9_7F4A_7C15 } else { seed },
+            state: if seed == 0 {
+                0x9E37_79B9_7F4A_7C15
+            } else {
+                seed
+            },
         }
     }
 
@@ -218,9 +222,7 @@ impl PlanarSurfaceCode {
                 }
             }
 
-            for dst in 0..n {
-                dist[src][dst] = d_arr[dst];
-            }
+            dist[src][..n].copy_from_slice(&d_arr[..n]);
             to_left[src] = d_arr[self.b_left()];
             to_right[src] = d_arr[self.b_right()];
         }
@@ -371,10 +373,10 @@ impl PlanarSurfaceCode {
         // Grow odd non-boundary clusters in half-steps until every cluster is even or touches boundary.
         loop {
             let mut has_odd = false;
-            for v in 0..n {
+            for (v, slot) in in_odd_frontier.iter_mut().enumerate().take(n) {
                 let r = find(&mut parent, v);
                 let active = odd[r] && touches_boundary[r].is_none();
-                in_odd_frontier[v] = active;
+                *slot = active;
                 if active {
                     has_odd = true;
                 }
@@ -460,7 +462,11 @@ impl PlanarSurfaceCode {
             let b_edge_opt = touches_boundary[root_id];
             let bfs_root = if let Some(be) = b_edge_opt {
                 let (u, v) = self.edges[be];
-                if u < n { u } else { v }
+                if u < n {
+                    u
+                } else {
+                    v
+                }
             } else {
                 start
             };

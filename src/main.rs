@@ -17,7 +17,8 @@ fn main() {
             let mg8 = code.precompute_shortest_paths(&code.edge_weights(p, WeightPrecision::Int8));
 
             // Pre-generate syndromes so decoder timings isolate decoding latency cleanly.
-            let mut rng = XorShift64::new(0xDEC0_DE00 ^ ((d as u64) << 16) ^ (p.to_bits() & 0xFFFF));
+            let mut rng =
+                XorShift64::new(0xDEC0_DE00 ^ ((d as u64) << 16) ^ (p.to_bits() & 0xFFFF));
             let mut syndromes = Vec::with_capacity(shots);
             let mut parities = Vec::with_capacity(shots);
             let mut errs = vec![false; code.n_data];
