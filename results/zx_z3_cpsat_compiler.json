@@ -1,0 +1,76 @@
+{
+  "versions": {
+    "pyzx": "0.10.9",
+    "z3": "5.5.0"
+  },
+  "pyzx_clifford_t_passes": [
+    {
+      "circuit": "toffoli_carry_4q",
+      "qubits": 4,
+      "t_count_before": 23,
+      "t_count_after": 15,
+      "t_reduction_pct": 34.78,
+      "twoq_before": 21,
+      "twoq_after": 25,
+      "unitary_exact_equiv": true,
+      "optimize_ms": 31.282
+    },
+    {
+      "circuit": "qrom_select_5q",
+      "qubits": 5,
+      "t_count_before": 29,
+      "t_count_after": 13,
+      "t_reduction_pct": 55.17,
+      "twoq_before": 25,
+      "twoq_after": 32,
+      "unitary_exact_equiv": true,
+      "optimize_ms": 36.592
+    },
+    {
+      "circuit": "phase_poly_ladder_5q",
+      "qubits": 5,
+      "t_count_before": 12,
+      "t_count_after": 10,
+      "t_reduction_pct": 16.67,
+      "twoq_before": 12,
+      "twoq_after": 25,
+      "unitary_exact_equiv": true,
+      "optimize_ms": 18.637
+    },
+    {
+      "circuit": "hidden_shift_oracle_6q",
+      "qubits": 6,
+      "t_count_before": 22,
+      "t_count_after": 16,
+      "t_reduction_pct": 27.27,
+      "twoq_before": 20,
+      "twoq_after": 39,
+      "unitary_exact_equiv": true,
+      "optimize_ms": 24.799
+    }
+  ],
+  "z3_exhaustive_equivalence": {
+    "input_space_size": 131072,
+    "valid_pass_status": "unsat",
+    "valid_pass_proven_exhaustive": true,
+    "valid_proof_ms": 67.019,
+    "mutated_bug_status": "sat",
+    "mutated_bug_caught": true,
+    "mutated_proof_ms": 28.588,
+    "counterexample_witness": {
+      "a": 150,
+      "b": 49,
+      "cin": 1
+    }
+  },
+  "cpsat_reversible_pebbling": {
+    "n_stages": 7,
+    "horizon_steps": 28,
+    "solver_status": "OPTIMAL",
+    "naive_peak_ancillas": 7,
+    "optimal_peak_ancillas": 4,
+    "ancilla_reduction_pct": 42.86,
+    "total_compute_uncompute_ops": 19,
+    "solve_ms": 1320.791
+  }
+}

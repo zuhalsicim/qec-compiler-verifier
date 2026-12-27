@@ -1,0 +1,118 @@
+{
+  "benchmark": "rust_planar_surface_code_decoder",
+  "shots_per_point": 40000,
+  "points": [
+    {
+      "d": 3, "n_data_qubits": 13, "p": 0.0050, "shots": 40000,
+      "mwpm_fp64_logical_err_rate": 0.000375, "mwpm_fp64_ns_per_shot": 74.3, "mwpm_fp64_mshots_per_sec": 13.459,
+      "mwpm_fp32_logical_err_rate": 0.000375, "fp32_vs_fp64_agreement": 1.000000,
+      "mwpm_int8_logical_err_rate": 0.000375, "int8_vs_fp64_agreement": 1.000000,
+      "uf_logical_err_rate": 0.000425, "uf_ns_per_shot": 225.7, "uf_mshots_per_sec": 4.431
+    },
+    {
+      "d": 3, "n_data_qubits": 13, "p": 0.0150, "shots": 40000,
+      "mwpm_fp64_logical_err_rate": 0.003775, "mwpm_fp64_ns_per_shot": 66.2, "mwpm_fp64_mshots_per_sec": 15.107,
+      "mwpm_fp32_logical_err_rate": 0.003775, "fp32_vs_fp64_agreement": 1.000000,
+      "mwpm_int8_logical_err_rate": 0.003775, "int8_vs_fp64_agreement": 1.000000,
+      "uf_logical_err_rate": 0.004850, "uf_ns_per_shot": 293.1, "uf_mshots_per_sec": 3.412
+    },
+    {
+      "d": 3, "n_data_qubits": 13, "p": 0.0300, "shots": 40000,
+      "mwpm_fp64_logical_err_rate": 0.016350, "mwpm_fp64_ns_per_shot": 83.0, "mwpm_fp64_mshots_per_sec": 12.050,
+      "mwpm_fp32_logical_err_rate": 0.016350, "fp32_vs_fp64_agreement": 1.000000,
+      "mwpm_int8_logical_err_rate": 0.016350, "int8_vs_fp64_agreement": 1.000000,
+      "uf_logical_err_rate": 0.018300, "uf_ns_per_shot": 542.1, "uf_mshots_per_sec": 1.845
+    },
+    {
+      "d": 3, "n_data_qubits": 13, "p": 0.0500, "shots": 40000,
+      "mwpm_fp64_logical_err_rate": 0.040350, "mwpm_fp64_ns_per_shot": 131.4, "mwpm_fp64_mshots_per_sec": 7.611,
+      "mwpm_fp32_logical_err_rate": 0.040350, "fp32_vs_fp64_agreement": 1.000000,
+      "mwpm_int8_logical_err_rate": 0.040350, "int8_vs_fp64_agreement": 1.000000,
+      "uf_logical_err_rate": 0.044800, "uf_ns_per_shot": 833.9, "uf_mshots_per_sec": 1.199
+    },
+    {
+      "d": 5, "n_data_qubits": 41, "p": 0.0050, "shots": 40000,
+      "mwpm_fp64_logical_err_rate": 0.000000, "mwpm_fp64_ns_per_shot": 87.9, "mwpm_fp64_mshots_per_sec": 11.379,
+      "mwpm_fp32_logical_err_rate": 0.000000, "fp32_vs_fp64_agreement": 1.000000,
+      "mwpm_int8_logical_err_rate": 0.000000, "int8_vs_fp64_agreement": 1.000000,
+      "uf_logical_err_rate": 0.000025, "uf_ns_per_shot": 770.8, "uf_mshots_per_sec": 1.297
+    },
+    {
+      "d": 5, "n_data_qubits": 41, "p": 0.0150, "shots": 40000,
+      "mwpm_fp64_logical_err_rate": 0.000750, "mwpm_fp64_ns_per_shot": 151.2, "mwpm_fp64_mshots_per_sec": 6.614,
+      "mwpm_fp32_logical_err_rate": 0.000750, "fp32_vs_fp64_agreement": 1.000000,
+      "mwpm_int8_logical_err_rate": 0.000750, "int8_vs_fp64_agreement": 1.000000,
+      "uf_logical_err_rate": 0.000925, "uf_ns_per_shot": 1893.8, "uf_mshots_per_sec": 0.528
+    },
+    {
+      "d": 5, "n_data_qubits": 41, "p": 0.0300, "shots": 40000,
+      "mwpm_fp64_logical_err_rate": 0.006225, "mwpm_fp64_ns_per_shot": 268.8, "mwpm_fp64_mshots_per_sec": 3.720,
+      "mwpm_fp32_logical_err_rate": 0.006225, "fp32_vs_fp64_agreement": 1.000000,
+      "mwpm_int8_logical_err_rate": 0.006300, "int8_vs_fp64_agreement": 0.999925,
+      "uf_logical_err_rate": 0.008200, "uf_ns_per_shot": 2865.1, "uf_mshots_per_sec": 0.349
+    },
+    {
+      "d": 5, "n_data_qubits": 41, "p": 0.0500, "shots": 40000,
+      "mwpm_fp64_logical_err_rate": 0.029225, "mwpm_fp64_ns_per_shot": 618.8, "mwpm_fp64_mshots_per_sec": 1.616,
+      "mwpm_fp32_logical_err_rate": 0.029225, "fp32_vs_fp64_agreement": 1.000000,
+      "mwpm_int8_logical_err_rate": 0.029200, "int8_vs_fp64_agreement": 0.999825,
+      "uf_logical_err_rate": 0.035575, "uf_ns_per_shot": 3431.3, "uf_mshots_per_sec": 0.291
+    },
+    {
+      "d": 7, "n_data_qubits": 85, "p": 0.0050, "shots": 40000,
+      "mwpm_fp64_logical_err_rate": 0.000000, "mwpm_fp64_ns_per_shot": 164.1, "mwpm_fp64_mshots_per_sec": 6.093,
+      "mwpm_fp32_logical_err_rate": 0.000000, "fp32_vs_fp64_agreement": 1.000000,
+      "mwpm_int8_logical_err_rate": 0.000000, "int8_vs_fp64_agreement": 1.000000,
+      "uf_logical_err_rate": 0.000000, "uf_ns_per_shot": 2854.5, "uf_mshots_per_sec": 0.350
+    },
+    {
+      "d": 7, "n_data_qubits": 85, "p": 0.0150, "shots": 40000,
+      "mwpm_fp64_logical_err_rate": 0.000175, "mwpm_fp64_ns_per_shot": 464.2, "mwpm_fp64_mshots_per_sec": 2.154,
+      "mwpm_fp32_logical_err_rate": 0.000175, "fp32_vs_fp64_agreement": 1.000000,
+      "mwpm_int8_logical_err_rate": 0.000200, "int8_vs_fp64_agreement": 0.999975,
+      "uf_logical_err_rate": 0.000200, "uf_ns_per_shot": 6136.4, "uf_mshots_per_sec": 0.163
+    },
+    {
+      "d": 7, "n_data_qubits": 85, "p": 0.0300, "shots": 40000,
+      "mwpm_fp64_logical_err_rate": 0.003250, "mwpm_fp64_ns_per_shot": 2963.0, "mwpm_fp64_mshots_per_sec": 0.337,
+      "mwpm_fp32_logical_err_rate": 0.003250, "fp32_vs_fp64_agreement": 1.000000,
+      "mwpm_int8_logical_err_rate": 0.003250, "int8_vs_fp64_agreement": 0.999850,
+      "uf_logical_err_rate": 0.004125, "uf_ns_per_shot": 7368.2, "uf_mshots_per_sec": 0.136
+    },
+    {
+      "d": 7, "n_data_qubits": 85, "p": 0.0500, "shots": 40000,
+      "mwpm_fp64_logical_err_rate": 0.025300, "mwpm_fp64_ns_per_shot": 14658.7, "mwpm_fp64_mshots_per_sec": 0.068,
+      "mwpm_fp32_logical_err_rate": 0.025300, "fp32_vs_fp64_agreement": 1.000000,
+      "mwpm_int8_logical_err_rate": 0.025500, "int8_vs_fp64_agreement": 0.997850,
+      "uf_logical_err_rate": 0.026725, "uf_ns_per_shot": 8647.7, "uf_mshots_per_sec": 0.116
+    },
+    {
+      "d": 9, "n_data_qubits": 145, "p": 0.0050, "shots": 40000,
+      "mwpm_fp64_logical_err_rate": 0.000000, "mwpm_fp64_ns_per_shot": 295.3, "mwpm_fp64_mshots_per_sec": 3.387,
+      "mwpm_fp32_logical_err_rate": 0.000000, "fp32_vs_fp64_agreement": 1.000000,
+      "mwpm_int8_logical_err_rate": 0.000000, "int8_vs_fp64_agreement": 1.000000,
+      "uf_logical_err_rate": 0.000000, "uf_ns_per_shot": 7806.6, "uf_mshots_per_sec": 0.128
+    },
+    {
+      "d": 9, "n_data_qubits": 145, "p": 0.0150, "shots": 40000,
+      "mwpm_fp64_logical_err_rate": 0.000025, "mwpm_fp64_ns_per_shot": 2433.0, "mwpm_fp64_mshots_per_sec": 0.411,
+      "mwpm_fp32_logical_err_rate": 0.000025, "fp32_vs_fp64_agreement": 1.000000,
+      "mwpm_int8_logical_err_rate": 0.000025, "int8_vs_fp64_agreement": 1.000000,
+      "uf_logical_err_rate": 0.000025, "uf_ns_per_shot": 12758.6, "uf_mshots_per_sec": 0.078
+    },
+    {
+      "d": 9, "n_data_qubits": 145, "p": 0.0300, "shots": 40000,
+      "mwpm_fp64_logical_err_rate": 0.005625, "mwpm_fp64_ns_per_shot": 18845.9, "mwpm_fp64_mshots_per_sec": 0.053,
+      "mwpm_fp32_logical_err_rate": 0.005625, "fp32_vs_fp64_agreement": 1.000000,
+      "mwpm_int8_logical_err_rate": 0.005775, "int8_vs_fp64_agreement": 0.999450,
+      "uf_logical_err_rate": 0.001150, "uf_ns_per_shot": 14916.5, "uf_mshots_per_sec": 0.067
+    },
+    {
+      "d": 9, "n_data_qubits": 145, "p": 0.0500, "shots": 40000,
+      "mwpm_fp64_logical_err_rate": 0.054850, "mwpm_fp64_ns_per_shot": 45034.5, "mwpm_fp64_mshots_per_sec": 0.022,
+      "mwpm_fp32_logical_err_rate": 0.054850, "fp32_vs_fp64_agreement": 1.000000,
+      "mwpm_int8_logical_err_rate": 0.055000, "int8_vs_fp64_agreement": 0.995950,
+      "uf_logical_err_rate": 0.016200, "uf_ns_per_shot": 18518.7, "uf_mshots_per_sec": 0.054
+    }
+  ]
+}
