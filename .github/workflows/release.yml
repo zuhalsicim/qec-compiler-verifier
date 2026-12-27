@@ -1,0 +1,78 @@
+name: Release with SLSA Provenance
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to build and attest (e.g. v0.1.1)"
+        required: true
+
+permissions: {}
+
+jobs:
+  release:
+    name: Build, Attest SLSA Provenance & Publish Release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install Rust toolchain with wasm32 target
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+          targets: wasm32-unknown-unknown
+
+      - name: Build and verify release binary and wasm32 library
+        run: |
+          cargo fmt --check
+          cargo clippy --all-targets -- -D warnings
+          cargo test --release
+          cargo build --release
+          cargo check --lib --target wasm32-unknown-unknown
+          cargo package --list --allow-dirty
+
+      - name: Package release artifacts and SHA256SUMS
+        env:
+          TAG: ${{ github.ref_name }}
+          INPUT_TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          RELEASE_TAG="${INPUT_TAG:-$TAG}"
+          mkdir -p dist
+          cp target/release/qec-compiler-verifier "dist/qec-compiler-verifier-${RELEASE_TAG}-x86_64-unknown-linux-gnu"
+          tar -czf "dist/qec-compiler-verifier-${RELEASE_TAG}-src-and-benchmarks.tar.gz" \
+            Cargo.toml Cargo.lock src python tests results README.md LICENSE CITATION.cff
+          (cd dist && sha256sum * > SHA256SUMS.txt)
+          ls -la dist
+
+      - name: Generate SLSA Build Provenance Attestation
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: "dist/*"
+
+      - name: Create or update GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+          INPUT_TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          RELEASE_TAG="${INPUT_TAG:-$TAG}"
+          if gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$RELEASE_TAG" dist/* --clobber --repo "$GITHUB_REPOSITORY"
+          else
+            gh release create "$RELEASE_TAG" dist/* \
+              --repo "$GITHUB_REPOSITORY" \
+              --title "QEC Compiler Verifier ${RELEASE_TAG}" \
+              --generate-notes
+          fi

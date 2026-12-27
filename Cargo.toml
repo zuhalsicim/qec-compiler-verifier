@@ -2,6 +2,15 @@
 name = "qec-compiler-verifier"
 version = "0.1.0"
 edition = "2021"
+authors = ["Zuhal Karadavut <94466074+zuhalsicim@users.noreply.github.com>"]
+description = "Zero-dependency Rust surface-code QEC Union-Find / MWPM decoder with formal ZX-calculus, Z3, and CP-SAT verification"
+license = "Apache-2.0"
+repository = "https://github.com/zuhalsicim/qec-compiler-verifier"
+homepage = "https://zuhalsicim.github.io/"
+readme = "README.md"
+keywords = ["quantum", "qec", "surface-code", "decoder", "verification"]
+categories = ["algorithms", "science", "simulation"]
+exclude = [".github/", "python/", "tests/"]
 
 [profile.release]
 opt-level = 3
