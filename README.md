@@ -1,5 +1,11 @@
 # QEC Surface-Code Decoder & Formal Quantum Compiler Verifier
 
+<p>
+  <a href="https://github.com/zuhalsicim/qec-compiler-verifier/actions/workflows/ci.yml"><img src="https://github.com/zuhalsicim/qec-compiler-verifier/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://codespaces.new/zuhalsicim/qec-compiler-verifier"><img src="https://img.shields.io/badge/Open_in-GitHub_Codespaces-black?logo=github" alt="Open in GitHub Codespaces"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-blue.svg" alt="License: Apache-2.0"></a>
+</p>
+
 Pure-Rust (`rustc 1.100.1`, zero external crates) planar surface-code syndrome decoder benchmark paired with a formal quantum circuit verification pipeline (`PyZX 0.10.9` + `Z3 5.5.0` + `OR-Tools CP-SAT 9.15`).
 
 ## 1. Pure-Rust Planar Surface-Code Decoder Benchmark (`640,000` Total Shots on Ryzen 5 7600X)
@@ -46,3 +52,24 @@ cargo run --release --offline
 python python/zx_z3_cpsat_pipeline.py
 python -m unittest discover -v -s tests
 ```
+
+## Architecture
+
+```mermaid
+flowchart LR
+    S["Surface-Code Syndromes (d=3..7)"] --> D["Pure-Rust Decoder (MWPM FP64/FP32/INT8 + Union-Find)"]
+    D --> L["Logical Error Rate & Latency Benchmark"]
+    Q["Quantum Circuit Passes"] --> ZX["PyZX / Z3 / CP-SAT Equivalence Verifier"]
+    ZX --> R["Verified Compilation Receipts"]
+```
+
+## Multi-Architecture Bare-Metal Verification
+
+Verified on 2026-12-29 across four bare-metal GCC Compile Farm architectures (including big-endian IBM `s390x` and RISC-V RVV 1.0) via `cargo test --workspace`:
+
+| Host | Architecture | Endianness | Toolchain | Result |
+| :--- | :--- | :--- | :--- | :--- |
+| `cfarm191` | `s390x` (IBM Z) | Big-endian | `rustc 1.85.1` / Debian 13.8 | 5 passed, 0 failed (1.50s) |
+| `cfarm95` | `riscv64` (Spacemit X60, RVV 1.0) | Little-endian | `rustc 1.85.1` / Debian 13.8 | 5 passed, 0 failed (8.25s) |
+| `cfarm29` | `ppc64le` (POWER9) | Little-endian | `rustc 1.85.1` / Debian 13.8 | 5 passed, 0 failed (1.99s) |
+| `cfarm103` | `aarch64` (Apple M1) | Little-endian | `rustc 1.97.1` / Asahi Debian | 5 passed, 0 failed (0.40s) |
